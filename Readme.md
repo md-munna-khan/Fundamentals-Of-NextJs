@@ -54,3 +54,32 @@ next js  is a product of vercel
   Rendering a webpage is the process of turning Html,css and javaScript
   code into an interactive page that website visitors expect to see
   ![alt text](image-5.png)
+
+  ## 51-3 Clear concept of pre-rendering and client-side rendering
+
+  ### 2 types of Rendering
+  - 1 Pre Rendering
+  - 2 Client site Rendering
+  #### What is Client Side Rendering
+ For example, when I search for a page in a regular React app, the browser first downloads a bundle of JavaScript files and the root HTML file.
+The browser then uses those JavaScript files to create the HTML, CSS, and interactive elements, which are all combined and appended to the root <div> so I can see the content.
+
+This process is called Client-Side Rendering (CSR) because the entire rendering happens in the browser, not on the server.
+The server only sends the JavaScript bundle and the root <div>, and the browser does the rest.
+  ![alt text](image-6.png)
+ If I reload the page, the browser first shows a blank screen while it loads the JavaScript from the server.
+Only after the JavaScript runs does the content appear.
+Because the initial HTML sent from the server doesn’t contain the real content (just an empty <div>), this approach is not SEO-friendly—when you click View Page Source, you won’t see the actual text or data.
+
+    #### What is Pre Rendering
+  Pre-rendering means the server sends a ready-made HTML file directly to the browser, so the content is visible immediately.
+    - how is it ?
+When we build and deploy the project, Next.js (or another framework) generates static HTML pages during the build process and stores them on the server or hosting platform.
+When a user requests a page, that pre-generated HTML is sent straight to the browser.
+
+Because the HTML is already prepared on the server, pages load faster and are more SEO-friendly.
+
+![alt text](image-7.png)
+
+All the HTML content is visible when you choose View Page Source,
+and this is SEO-friendly because the content is generated and stored at build time.
